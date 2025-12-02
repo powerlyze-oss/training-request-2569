@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แจ้งความประสงค์อบรมปี 2569</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Sarabun', 'Prompt', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+
+        .setup-notice {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px;
+        }
+
+        .setup-notice h3 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+
+        .setup-notice p {
+            color: #856404;
+            line-height: 1.6;
+        }
+
+        .setup-notice code {
+            background: #fff;
+            padding: 2px 8px;
+            border-radius: 4px;
+            color: #d63384;
+            font-family: 'Courier New', monospace;
+        }
+
+        .form-section {
+            padding: 40px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-size: 1.1em;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        label .required {
+            color: #e74c3c;
+            margin-left: 4px;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        input[type="date"],
+        input[type="url"],
+        textarea {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        input[type="text"]:focus,
+        input[type="number"]:focus,
+        input[type="date"]:focus,
+        input[type="url"]:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .date-range {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        button {
+            width: 100%;
+            padding: 16px 32px;
+            font-size: 1.1em;
+            font-weight: 600;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        button:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        button:disabled {
+            background: #95a5a6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .message {
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .message.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .message.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .message.show {
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .help-text {
+            font-size: 0.9em;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .date-range {
+                grid-template-columns: 1fr;
+            }
+
+            .form-section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📚 แจ้งความประสงค์อบรมปี 2569</h1>
+            <p>กรอกข้อมูลคอร์สอบรมที่ต้องการเข้าร่วม</p>
+        </div>
+
+        <div class="setup-notice" id="setupNotice" style="display: none;">
+            <h3>⚙️ ขั้นตอนการตั้งค่า</h3>
+            <p>
+                <strong>1.</strong> คัดลอกโค้ด Google Apps Script ที่ให้ไป<br>
+                <strong>2.</strong> สร้าง Google Sheets และวาง Script<br>
+                <strong>3.</strong> Deploy เป็น Web App และคัดลอก URL<br>
+                <strong>4.</strong> วาง URL ด้านล่างแล้วกด "บันทึกการตั้งค่า"<br>
+                <br>
+                📖 <strong>ดูคำแนะนำโดยละเอียดที่ไฟล์ SETUP_INSTRUCTIONS.txt</strong>
+            </p>
+        </div>
+
+        <div class="form-section">
+            <div class="form-group" style="display: none;">
+                <label>
+                    🔗 Google Apps Script Web App URL <span class="required">*</span>
+                </label>
+                <input 
+                    type="url" 
+                    id="scriptUrl" 
+                    placeholder="https://script.google.com/macros/s/YOUR_SCRIPT_ID/exec"
+                    value="">
+                <p class="help-text">ใส่ URL จาก Google Apps Script Web App ของคุณ</p>
+                <button onclick="saveScriptUrl()" style="margin-top: 10px; width: auto; padding: 10px 20px;">
+                    บันทึกการตั้งค่า
+                </button>
+            </div>
+
+            <hr style="margin: 30px 0; border: none; border-top: 2px solid #e0e0e0; display: none;">
+
+            <div class="message" id="message"></div>
+
+            <form id="feedbackForm">
+                <div class="form-group">
+                    <label>
+                        ชื่อผู้แจ้งความประสงค์ <span class="required">*</span>
+                    </label>
+                    <input type="text" name="requesterName" required placeholder="เช่น นายสมชาย ใจดี">
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        ชื่อคอร์ส <span class="required">*</span>
+                    </label>
+                    <input type="text" name="courseName" required placeholder="เช่น การพัฒนาระบบพลังงานสะอาด">
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        สถาบัน / ผู้สอน <span class="required">*</span>
+                    </label>
+                    <input type="text" name="instructor" required placeholder="เช่น สถาบันพัฒนาพลังงานไทย">
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        ช่วงเวลาที่อบรม <span class="required">*</span>
+                    </label>
+                    <div class="date-range">
+                        <div>
+                            <input type="date" name="startDate" required>
+                            <small style="color: #666;">วันเริ่มต้น</small>
+                        </div>
+                        <div>
+                            <input type="date" name="endDate" required>
+                            <small style="color: #666;">วันสิ้นสุด</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        ค่าอบรม (บาท) <span class="required">*</span>
+                    </label>
+                    <input type="number" name="fee" required placeholder="เช่น 5000" min="0" step="0.01">
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        เหตุผลความจำเป็นในการอบรม / ประโยชน์ที่คาดว่าจะได้รับ
+                    </label>
+                    <textarea name="feedback" placeholder="โปรดระบุเหตุผลความจำเป็นและประโยชน์ที่คาดว่าจะได้รับจากการอบรม..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        เอกสารแนบ (โบรชัวร์ / ลิงก์หลักสูตร)
+                    </label>
+                    <input type="text" name="attachments" placeholder="เช่น https://example.com/course-brochure.pdf">
+                    <p class="help-text">ใส่ลิงก์โบรชัวร์หรือรายละเอียดหลักสูตร</p>
+                </div>
+
+                <button type="submit" id="submitBtn">
+                    แจ้งความประสงค์อบรม
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // ตั้งค่า Google Script URL ไว้ตั้งแต่แรก
+        const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzAX170N9ZHp2vmR4r4YW-ney1Ru8Q7vOIKhEdB8KK3RCNCeiQDuxNZ80E9ogdIhvFj/exec';
+
+        // Load saved script URL
+        window.addEventListener('DOMContentLoaded', function() {
+            // บันทึก URL ลง localStorage
+            localStorage.setItem('googleScriptUrl', GOOGLE_SCRIPT_URL);
+            document.getElementById('scriptUrl').value = GOOGLE_SCRIPT_URL;
+            document.getElementById('setupNotice').style.display = 'none';
+            
+            // เพิ่ม validation สำหรับวันที่
+            setupDateValidation();
+        });
+
+        function setupDateValidation() {
+            const startDateInput = document.querySelector('input[name="startDate"]');
+            const endDateInput = document.querySelector('input[name="endDate"]');
+
+            // ตรวจสอบเมื่อเปลี่ยนวันที่เริ่มต้น
+            startDateInput.addEventListener('change', function() {
+                if (endDateInput.value && endDateInput.value < this.value) {
+                    endDateInput.value = '';
+                    showMessage('วันที่สิ้นสุดต้องอยู่หลังวันเริ่มต้น', 'error');
+                }
+                // ตั้ง min ของวันสิ้นสุด
+                endDateInput.min = this.value;
+            });
+
+            // ตรวจสอบเมื่อเปลี่ยนวันที่สิ้นสุด
+            endDateInput.addEventListener('change', function() {
+                if (startDateInput.value && this.value < startDateInput.value) {
+                    this.value = '';
+                    showMessage('วันที่สิ้นสุดต้องอยู่หลังวันเริ่มต้น', 'error');
+                }
+            });
+        }
+
+        function saveScriptUrl() {
+            const url = document.getElementById('scriptUrl').value.trim();
+            if (!url) {
+                showMessage('กรุณาใส่ URL', 'error');
+                return;
+            }
+
+            if (!url.includes('script.google.com') && !url.includes('script.googleusercontent.com')) {
+                showMessage('URL ไม่ถูกต้อง ต้องเป็น URL จาก Google Apps Script', 'error');
+                return;
+            }
+
+            localStorage.setItem('googleScriptUrl', url);
+            showMessage('✓ บันทึก URL เรียบร้อย! สามารถกรอกข้อมูลได้เลย', 'success');
+            document.getElementById('setupNotice').style.display = 'none';
+        }
+
+        document.getElementById('feedbackForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            // Validate dates
+            const startDate = new Date(document.querySelector('input[name="startDate"]').value);
+            const endDate = new Date(document.querySelector('input[name="endDate"]').value);
+
+            if (endDate < startDate) {
+                showMessage('❌ วันที่สิ้นสุดต้องอยู่หลังวันเริ่มต้น', 'error');
+                return;
+            }
+
+            const scriptUrl = localStorage.getItem('googleScriptUrl') || GOOGLE_SCRIPT_URL;
+            if (!scriptUrl) {
+                showMessage('กรุณาตั้งค่า Google Apps Script URL ก่อน', 'error');
+                return;
+            }
+
+            const submitBtn = document.getElementById('submitBtn');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span class="loading"></span> กำลังส่งข้อมูล...';
+
+            // Get form data
+            const formData = new FormData(this);
+            const data = {
+                requesterName: formData.get('requesterName'),
+                courseName: formData.get('courseName'),
+                instructor: formData.get('instructor'),
+                startDate: formData.get('startDate'),
+                endDate: formData.get('endDate'),
+                fee: parseFloat(formData.get('fee')),
+                feedback: formData.get('feedback') || '',
+                attachments: formData.get('attachments') || '',
+                timestamp: new Date().toISOString()
+            };
+
+            try {
+                const response = await fetch(scriptUrl, {
+                    method: 'POST',
+                    mode: 'no-cors', // Required for Google Apps Script
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                // Note: no-cors mode means we can't read the response
+                // but if no error is thrown, it likely succeeded
+                showMessage('✓ แจ้งความประสงค์อบรมเรียบร้อยแล้ว!', 'success');
+                this.reset();
+
+            } catch (error) {
+                console.error('Error:', error);
+                showMessage('❌ เกิดข้อผิดพลาด: ' + error.message, 'error');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalText;
+            }
+        });
+
+        function showMessage(text, type) {
+            const message = document.getElementById('message');
+            message.textContent = text;
+            message.className = 'message ' + type + ' show';
+            
+            setTimeout(() => {
+                message.classList.remove('show');
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
